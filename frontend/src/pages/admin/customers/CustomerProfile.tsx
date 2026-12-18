@@ -734,7 +734,6 @@ export const CustomerProfile = () => {
             fullName: resolvedName,
             phone: resolvedPhone,
             totalPaid: trueTotalPaid,
-            chits: resolvedChits
           })
         }).catch(err => console.warn('Could not auto-sync customer to MongoDB:', err));
       }
