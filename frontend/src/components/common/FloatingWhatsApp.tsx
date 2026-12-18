@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { API_BASE_URL } from '../../api/client';
 import { X, Send, Globe, Search } from 'lucide-react';
 
 type Language = 'EN' | 'TA' | 'HI';
@@ -308,8 +309,8 @@ Your data is safely isolated and protected under Chit Funds Act, 1982.`,
       try {
         const isMobile = /^\d{10}$/.test(clean);
         const url = isMobile
-          ? `http://localhost:3000/api/v1/customers/track?mobile=${clean}`
-          : `http://localhost:3000/api/v1/customers/track?customerId=${encodeURIComponent(clean)}`;
+          ? `${API_BASE_URL}/customers/track?mobile=${clean}`
+          : `${API_BASE_URL}/customers/track?customerId=${encodeURIComponent(clean)}`;
 
         const res = await fetch(url);
         const json = await res.json();
